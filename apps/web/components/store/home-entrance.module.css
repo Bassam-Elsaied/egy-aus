@@ -1,0 +1,128 @@
+.entrance {
+  --duration: 1.4s;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+  pointer-events: none;
+  animation: reveal var(--duration) linear both;
+}
+
+.entrance .grove {
+  inset: 0;
+  background-size: cover;
+  animation: clearing var(--duration) ease-in both;
+}
+
+/* Each depth plane passes the camera at a different point in the reveal. */
+.entrance > div {
+  position: absolute;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  animation: pass var(--duration) cubic-bezier(.46, .05, .52, 1) both;
+}
+
+.entrance .canopy {
+  inset: -6%;
+  background-size: cover;
+  animation-name: through;
+}
+
+.leftBranch, .rightBranch {
+  width: max(55vw, 64vh);
+  aspect-ratio: 764 / 1050;
+}
+
+.leftBranch {
+  left: -4%;
+  bottom: -33%;
+  --start: rotate(12deg);
+  --end: translate(-103%, 16%) rotate(-15deg) scale(1.65);
+}
+
+.rightBranch {
+  right: -4%;
+  top: -39%;
+  --start: rotate(182deg);
+  --end: translate(108%, -15%) rotate(201deg) scale(1.8);
+}
+
+.fern, .lowerFern {
+  width: max(84vw, 93vh);
+  aspect-ratio: 1234 / 710;
+}
+
+.fern {
+  right: -3%;
+  top: -12%;
+  --start: rotate(-4deg);
+  --end: translate(20%, -132%) rotate(8deg) scale(1.7);
+}
+
+.lowerFern {
+  left: -6%;
+  bottom: -25%;
+  --start: rotate(192deg);
+  --end: translate(-20%, 152%) rotate(174deg) scale(1.9);
+}
+
+.entrance .leftLeaf {
+  left: -10%;
+  top: -16%;
+  width: max(54vw, 72vh);
+  aspect-ratio: 890 / 1075;
+  --start: rotate(-8deg);
+  --end: translate(-180%, -26%) rotate(-28deg) scale(2.1);
+}
+
+.entrance .rightLeaf {
+  right: -12%;
+  bottom: -14%;
+  width: max(60vw, 73vh);
+  aspect-ratio: 1080 / 842;
+  --start: rotate(24deg);
+  --end: translate(190%, 36%) rotate(58deg) scale(2.4);
+}
+
+@keyframes pass {
+  from { transform: var(--start); }
+  to { transform: var(--end); }
+}
+
+@keyframes through {
+  from { transform: scale(1); }
+  50% { opacity: 1; }
+  to { transform: scale(3.2) rotate(4deg); opacity: 0; }
+}
+
+@keyframes clearing {
+  0% { transform: scale(1); }
+  32% { opacity: 1; }
+  65%, 100% { opacity: 0; transform: scale(1.65); }
+}
+
+@keyframes reveal {
+  0%, 34% { background-color: #091209; }
+  73% { background-color: transparent; }
+  85% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (orientation: portrait) {
+  .entrance { --duration: 1.7s; }
+  .leftBranch { left: -39%; bottom: -8%; }
+  .rightBranch { right: -43%; top: -13%; }
+  .fern { right: -31%; top: -4%; }
+  .lowerFern { left: -28%; bottom: -6%; }
+  .entrance .leftLeaf { left: -46%; top: 1%; width: 102vw; }
+  .entrance .rightLeaf { right: -43%; bottom: 3%; width: 118vw; }
+}
+
+:global(body:has(:target)) .entrance {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance { display: none; }
+}

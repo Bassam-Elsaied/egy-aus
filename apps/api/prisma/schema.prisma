@@ -1,0 +1,162 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  CONTENT_EDITOR
+  ORDER_MANAGER
+}
+
+enum OrderStatus {
+  NEW
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  csrfToken String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model SiteContent {
+  id                 Int      @id @default(1)
+  revision           Int
+  brand              String
+  tagline            String
+  logo               String
+  headline           String
+  accent             String
+  intro              String
+  heroImage          String
+  heroVideo          String   @default("")
+  heroPoster         String   @default("")
+  heroButton         String
+  shopTitle          String
+  aboutTitle         String
+  about              String
+  phone              String
+  email              String
+  address            String
+  whatsapp           String
+  doctorTitle        String
+  doctorIntro        String
+  doctorButton       String
+  footer             String
+  showShop           Boolean
+  showAbout          Boolean
+  showDoctor         Boolean
+  tool               String   @default("")
+  seoTitle           String   @default("")
+  seoDescription     String   @default("")
+  copy               Json
+  updatedAt          DateTime @updatedAt
+}
+
+model Product {
+  id             String   @id
+  sortOrder      Int
+  name           String
+  en             String
+  category       String
+  img            String
+  video          String   @default("")
+  imageAlt       String   @default("")
+  price          Decimal  @db.Decimal(12, 2)
+  description    String
+  hidden         Boolean  @default(false)
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([hidden, sortOrder])
+  @@index([category])
+}
+
+model ContentBlock {
+  id        String @id @default(cuid())
+  sortOrder Int
+  title     String
+  body      String
+  url       String @default("")
+  link      String @default("")
+  image     String @default("")
+  video     String @default("")
+  imageAlt  String @default("")
+
+  @@index([sortOrder])
+}
+
+model MediaAsset {
+  id           String    @id @default(cuid())
+  filename     String    @unique
+  originalName String
+  mimeType     String
+  size         Int
+  kind         MediaKind
+  alt          String    @default("")
+  inGallery    Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  number          String      @unique
+  status          OrderStatus @default(NEW)
+  customerName    String
+  phone           String
+  address         String
+  notes           String      @default("")
+  total           Decimal     @db.Decimal(12, 2)
+  idempotencyKey  String      @unique
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  name      String
+  en        String
+  quantity  Int
+  unitPrice Decimal @db.Decimal(12, 2)
+  lineTotal Decimal @db.Decimal(12, 2)
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+}

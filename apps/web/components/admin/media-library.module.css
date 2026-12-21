@@ -1,0 +1,97 @@
+.library {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: var(--editor-gap);
+  padding-top: var(--editor-gap);
+  border-top: 1px solid var(--color-line);
+}
+.heading h3 { font-weight: 800; font-size: 1.1rem; }
+.heading p, .library small { font-size: .85rem; color: var(--color-muted); }
+.heading p { margin-top: .25rem; line-height: 1.75; }
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--color-ivory);
+  border-radius: 1.15rem;
+  padding: .8rem;
+}
+.upload button {
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  flex: 1;
+  border: 1px dashed var(--color-muted);
+  border-radius: .9rem;
+  font-weight: 750;
+  padding: 1rem;
+  transition: background .2s;
+}
+.upload button:hover { background: var(--surface); }
+.upload small { font-weight: 500; font-size: .8rem; }
+.upload label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .9rem;
+  font-weight: 700;
+  padding-inline-end: .75rem;
+  cursor: pointer;
+}
+.upload input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-canopy); }
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.grid article {
+  padding: .6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  min-width: 0;
+}
+.grid :is(img, video) {
+  width: 100%;
+  aspect-ratio: 1.8;
+  object-fit: contain;
+  border-radius: .7rem;
+  background: var(--color-ivory);
+}
+.grid strong {
+  display: block;
+  font-size: .9rem;
+  margin: .8rem .25rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.grid small { display: block; padding: .55rem .25rem .1rem; }
+.actions, .actions button {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  justify-content: center;
+}
+.actions button {
+  font-size: .82rem;
+  font-weight: 700;
+  background: var(--color-ivory);
+  min-height: 2.65rem;
+  min-width: 2.65rem;
+  border-radius: 2rem;
+  transition: filter .2s;
+}
+.actions button:hover:enabled { filter: brightness(.9); }
+.actions button:disabled { opacity: .5; }
+.toggle { flex: 1; }
+.actions .toggle[data-visible='false'] { color: var(--canvas); background: var(--color-forest); }
+.actions .remove { color: #a53226; background: #fff0ec; }
+@media (max-width: 780px) {
+  .upload { flex-direction: column; gap: .8rem; }
+  .upload button { width: 100%; }
+  .upload label { padding: .25rem; }
+}
+@media (max-width: 380px) {
+  .toggle svg { display: none; }
+}

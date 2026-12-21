@@ -1,0 +1,15 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+data/*.sqlite*
+*.log
+apps/api/dist/
+apps/api/dist-scripts/
+apps/api/media/
+coverage/
+backups/
+.verify-tmp/
+

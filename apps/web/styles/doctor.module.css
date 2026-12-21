@@ -1,0 +1,80 @@
+.page { padding-inline: var(--gutter); }
+.workspace, .guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6vw;
+}
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+}
+.upload {
+  display: grid;
+  position: relative;
+  justify-items: center;
+  gap: .45rem;
+  border: 1px dashed #0d2e3780;
+  padding: 2rem 1rem;
+  background: #eef1ed;
+  transition: background .25s;
+}
+.upload:hover { background: #e4ebe7; }
+.upload:focus-within { outline: 3px solid var(--sunrise); }
+.upload:has(:disabled) { opacity: .65; }
+.upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.upload span { font: .875rem/1.5 var(--font-latin); }
+.form:has(input[type='file']:invalid) button { display: none; }
+.field {
+  width: 100%;
+  margin-block: .5rem;
+  padding: .65rem;
+  border: 1px solid var(--hairline);
+  background: white;
+}
+.inspection {
+  display: flex;
+  flex-direction: column;
+  background: var(--canopy);
+  color: white;
+}
+.visual { position: relative; flex: 1; min-height: 22rem; background: #091b20; }
+.visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.visual img + img { object-fit: cover; }
+.visual img:not([hidden]) + img { display: none; }
+.result { padding: var(--gutter); line-height: 1.85; }
+.result > p:first-of-type { font-size: 1.4rem; font-weight: 650; }
+
+.guide { padding-block: var(--section-space); }
+.page details { border-block-start: 1px solid var(--hairline); padding: 1.15rem 0; line-height: 1.8; }
+.page details:last-child { border-block-end: 1px solid var(--hairline); }
+.page summary {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: 1.1rem;
+  font-weight: 650;
+  list-style: none;
+}
+.page summary::after { content: '+'; font-size: 1.5rem; font-weight: 400; line-height: 1; }
+.page details[open] summary::after { content: '−'; }
+.page details p { margin-top: .8rem; }
+.page a:hover { text-decoration-color: var(--sunrise); }
+
+@media (max-width: 800px) {
+  .workspace, .guide { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .form { padding: 0; gap: 1rem; }
+  .visual { min-height: clamp(15rem, 62vw, 25rem); }
+  .inspection:has(.visual img[hidden]) { display: none; }
+}

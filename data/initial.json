@@ -1,0 +1,166 @@
+{
+  "brand": "المصرية الأسترالية",
+  "tagline": "للأسمدة والمخصبات",
+  "logo": "logo.webp",
+  "headline": "تغذية النبات",
+  "accent": "تبدأ من الأرض",
+  "intro": "تعرّف على الشركة واستكشف متجر المركبات الزراعية والأسمدة ومخصبات التربة.",
+  "heroImage": "fields.webp",
+  "heroButton": "تصفّح المتجر",
+  "shopTitle": "المركبات الزراعية",
+  "aboutTitle": "عن الشركة",
+  "about": "يشمل غرض الشركة المعلن خلط وتعبئة الأسمدة الزراعية ومخصبات التربة والمبيدات الزراعية وتجارتها.",
+  "phone": "+201114655541",
+  "email": "m.elshazly@egy-aus.com",
+  "address": "",
+  "doctorTitle": "شخّص نباتك من صورة",
+  "doctorIntro": "ارفع صورة ورقة النبات وهيقترح النموذج أقرب حالة من الصور اللي اتدرّب عليها.",
+  "doctorButton": "ابدأ تشخيص النبات",
+  "footer": "المصرية الأسترالية للأسمدة والمخصبات",
+  "showShop": true,
+  "showAbout": true,
+  "showDoctor": true,
+  "blocks": [],
+  "products": [
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p1",
+      "name": "إيه يو هيوماتك",
+      "en": "AU Humatek",
+      "category": "الأحماض العضوية",
+      "img": "product-1.webp",
+      "price": 175
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p2",
+      "name": "إيه يو كوركت سويل",
+      "en": "AU Correct Soil",
+      "category": "تغذية التربة",
+      "img": "product-2.webp",
+      "price": 350
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p3",
+      "name": "إيه يو ماجيك برو",
+      "en": "AU MAGIC PRO",
+      "category": "تغذية متكاملة",
+      "img": "product-3.webp",
+      "price": 400
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p4",
+      "name": "إيه يو فيتا ماكس",
+      "en": "AU VITA MAX",
+      "category": "تغذية وتنشيط النمو",
+      "img": "product-4.webp",
+      "price": 350
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p5",
+      "name": "توب فيرتي",
+      "en": "TOP Ferti",
+      "category": "مستخلصات بحرية",
+      "img": "product-5.webp",
+      "price": 400
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p6",
+      "name": "إيه يو مالتي جرو",
+      "en": "AU MULTA GROW",
+      "category": "تغذية وتنشيط النمو",
+      "img": "product-6.webp",
+      "price": 375
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p7",
+      "name": "إيه يو هاي بوتاسيوم",
+      "en": "AU High Potassium",
+      "category": "تغذية معدنية",
+      "img": "product-7.webp",
+      "price": 350
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p8",
+      "name": "إيه يو هاي بروتكشن",
+      "en": "AU High Protection",
+      "category": "تغذية معدنية",
+      "img": "product-8.webp",
+      "price": 350
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p9",
+      "name": "إيه يو نيترو باور",
+      "en": "A.U Nitro Power",
+      "category": "مكونات طبيعية",
+      "img": "product-9.webp",
+      "price": 500
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p10",
+      "name": "ماجيك سوبر أمينو",
+      "en": "MAGIC SUPER AMINO",
+      "category": "أحماض أمينية",
+      "img": "product-10.webp",
+      "price": 300
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p11",
+      "name": "إيه يو زنك",
+      "en": "A.U Zinc",
+      "category": "تغذية معدنية",
+      "img": "product-11.webp",
+      "price": 250
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p12",
+      "name": "إيه يو فوسفو بوتاس",
+      "en": "A.U Phospho Potas",
+      "category": "تغذية معدنية",
+      "img": "product-12.webp",
+      "price": 400
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p13",
+      "name": "إيه يو كال بورو",
+      "en": "A.U Cal Boro",
+      "category": "تغذية معدنية",
+      "img": "product-13.webp",
+      "price": 300
+    },
+    {
+      "description": "",
+      "hidden": false,
+      "id": "p14",
+      "name": "إيه يو فيرتي بودر",
+      "en": "A.U Fairy Powder",
+      "category": "مستخلصات بحرية",
+      "img": "product-14.webp",
+      "price": 125
+    }
+  ]
+}
