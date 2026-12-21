@@ -58,7 +58,7 @@ services:
     restart: unless-stopped
     environment:
       API_INTERNAL_URL: http://api:3001
-      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:?}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://egyaus.com}
     depends_on:
       api:
         condition: service_healthy

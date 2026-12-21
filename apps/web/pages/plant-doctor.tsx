@@ -10,15 +10,17 @@ import type { Published } from '@/lib/types';
 import ui from '@/styles/store.module.css';
 import styles from '@/styles/doctor.module.css';
 
-export default function PlantDoctor({ data }: { data: Published }) {
+export default function PlantDoctor({ data, origin }: { data: Published; origin: string }) {
   const { content } = data;
   const copy = content.copy;
+  const url = `${origin}/plant-doctor`;
   return (
     <>
       <Head>
         <title>{`${copy.doctorPageTitle} | ${content.brand}`}</title>
         <meta name="description" content={content.doctorIntro} />
-        <link rel="canonical" href={`${siteUrl()}/plant-doctor`} />
+        <link rel="canonical" href={url} />
+        <meta property="og:url" content={url} />
         <meta property="og:title" content={`${copy.doctorPageTitle} | ${content.brand}`} />
         <meta property="og:description" content={content.doctorIntro} />
       </Head>
@@ -143,5 +145,5 @@ export default function PlantDoctor({ data }: { data: Published }) {
 export const getServerSideProps: GetServerSideProps = async () => {
   const data = await fetchPublished();
   if (!data.content.showDoctor) return { redirect: { destination: '/', permanent: false } };
-  return { props: { data } };
+  return { props: { data, origin: siteUrl() } };
 };

@@ -26,16 +26,17 @@ function ProductActions({ product, content }: { product: Product; content: SiteC
   );
 }
 
-export default function ProductPage({ data, product }: { data: Published; product: Product }) {
+export default function ProductPage({ data, product, origin }: { data: Published; product: Product; origin: string }) {
   const { content } = data;
   const title = product.seoTitle || `${product.name} | ${content.brand}`;
   const description = product.seoDescription || product.description || `${product.name} — ${product.category}`;
-  const url = `${siteUrl()}/products/${product.id}`;
+  const url = `${origin}/products/${product.id}`;
+  const image = new URL(mediaSrc(product.img), origin).href;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    image: `${siteUrl()}${mediaSrc(product.img)}`,
+    image,
     description,
     sku: product.id,
     brand: { '@type': 'Brand', name: content.brand },
@@ -57,7 +58,7 @@ export default function ProductPage({ data, product }: { data: Published; produc
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
-        <meta property="og:image" content={`${siteUrl()}${mediaSrc(product.img)}`} />
+        <meta property="og:image" content={image} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </Head>
       <StorefrontShell content={content} currentSection="shop">
@@ -118,5 +119,5 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   const data = await fetchPublished();
   const product = await fetchProduct(String(params?.id || ''));
   if (!product || !data.content.showShop) return { notFound: true };
-  return { props: { data, product } };
+  return { props: { data, product, origin: siteUrl() } };
 };

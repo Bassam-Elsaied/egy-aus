@@ -15,14 +15,14 @@ import { sectionCopy } from "@/lib/section-copy";
 import ui from "@/styles/store.module.css";
 import styles from "@/styles/home.module.css";
 
-export default function Home({ data }: { data: Published }) {
+export default function Home({ data, origin }: { data: Published; origin: string }) {
   const { content } = data;
   const { title, description } = homeSeo(content);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: `${content.brand} ${content.tagline}`,
-    url: siteUrl(),
+    url: origin,
     email: content.email,
     telephone: content.phone,
   };
@@ -32,10 +32,10 @@ export default function Home({ data }: { data: Published }) {
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={siteUrl()} />
+        <link rel="canonical" href={origin} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content={siteUrl()} />
+        <meta property="og:url" content={origin} />
         <meta
           property="og:image"
           content={
@@ -43,7 +43,7 @@ export default function Home({ data }: { data: Published }) {
               content.heroVideo
                 ? videoPoster(content)
                 : siteImage(content, "heroImage"),
-              siteUrl(),
+              origin,
             ).href
           }
         />
@@ -201,5 +201,5 @@ function HomeSections({ content }: Pick<Published, "content">) {
 
 export const getServerSideProps: GetServerSideProps = async () => {
   const data = await fetchPublished();
-  return { props: { data } };
+  return { props: { data, origin: siteUrl() } };
 };

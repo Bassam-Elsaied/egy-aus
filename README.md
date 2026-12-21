@@ -15,10 +15,12 @@
 
 1. ارفع المشروع من المجلد الرئيسي إلى مستودع Git. ضمّن `package-lock.json` و`data/initial.json` وملفات الترحيلات، ولا ترفع ملفات البيئة الخاصة أو SQLite أو النسخ الاحتياطية.
 2. في Coolify أنشئ **Application** من المستودع واختر **Docker Compose**. اضبط **Base Directory** على `/` و**Docker Compose Location** على `/compose.coolify.yaml` ثم احفظ. اترك وضع Raw والشبكة المشتركة معطّلين.
-3. وجّه DNS إلى السيرفر. أضف الدومين مثل `https://example.com` لخدمة **nginx** فقط (المنفذ الداخلي `80`). فعّل التحويل إلى HTTPS. لا تضف منافذ عامة أو دومينات لـ `web` أو `api` أو `postgres`.
-4. في **Environment Variables** اضبط `PUBLIC_SITE_URL` على نفس العنوان مع `https://` وبدون `/` في النهاية. اسم المدير `ADMIN_USERNAME` افتراضيًا `admin`.
+3. في DNS اضبط سجل `A` للاسم `@` على IPv4 العام للسيرفر، و`CNAME` للاسم `www` على `egyaus.com`. لا تستخدم سجل `AAAA` إلا إذا كان السيرفر يستقبل IPv6. لو الموقع شغّال حاليًا، أجّل تغيير DNS لحين اعتماد نقل البيانات والقطع.
+4. في Coolify أضف `https://egyaus.com` و`https://www.egyaus.com` لخدمة **nginx** فقط (المنفذ الداخلي `80`). فعّل HTTPS وتأكد من صدور شهادة للاسمين. يحوّل Nginx طلبات `www` إلى الدومين الأساسي مع الاحتفاظ بالمسار ومعاملات الرابط. لا تضف منافذ عامة أو دومينات لـ `web` أو `api` أو `postgres`.
+   القيمة الافتراضية لـ `PUBLIC_SITE_URL` هي `https://egyaus.com`. لو فيه قيمة قديمة في **Environment Variables**، غيّرها لنفس العنوان. اسم المدير `ADMIN_USERNAME` افتراضيًا `admin`.
 5. تحقّق من توليد Coolify لقيمتين مختلفتين لـ `SERVICE_PASSWORD_POSTGRES` و`SERVICE_PASSWORD_ADMIN`. إن لم يولّدهما، أدخل لكل منهما قيمة عشوائية مستقلة من 32 حرفًا ورقمًا، مثل ناتج `openssl rand -hex 16` مرتين. اجعل الأسرار متاحة وقت التشغيل فقط. لا يلزم إدخال `DATABASE_URL`؛ يُركّب تلقائيًا.
-6. اضغط **Deploy**. بعد وصول الخدمات الأربع لحالة Healthy، افتح `/api/v1/health/ready` وتأكد من `{"status":"ready"}`، ثم راجع الصفحة الرئيسية وسجّل الدخول إلى `/admin` بكلمة `SERVICE_PASSWORD_ADMIN` وغيّرها من اللوحة.
+6. اضغط **Deploy**. بعد وصول الخدمات الأربع لحالة Healthy، افتح `https://egyaus.com/api/v1/health/ready` وتأكد من `{"status":"ready"}`، ثم راجع الصفحة الرئيسية وسجّل الدخول إلى `/admin` بكلمة `SERVICE_PASSWORD_ADMIN` وغيّرها من اللوحة.
+7. تأكد من تحويل `https://www.egyaus.com/plant-doctor` إلى `https://egyaus.com/plant-doctor` ومن ظهور `https://egyaus.com/sitemap.xml` في `/robots.txt`. اختبر رابط مشاركة منتج وتأكد أنه يستخدم نفس الدومين.
 
 **أول تشغيل:** تطبّق خدمة `api` ترحيلات Prisma ثم تنشئ المدير إن لم يكن موجودًا. لو مفيش محتوى للموقع، تبدأ من `data/initial.json` (14 منتجًا). إعادة النشر لا تستبدل المحتوى أو كلمة مرور مستخدم موجود. تغيير كلمة مرور PostgreSQL في Coolify وحده لا يغيّر كلمة مرور القاعدة الموجودة.
 
@@ -26,7 +28,7 @@
 
 ## التشغيل المعزول للاختبار
 
-انسخ `.env.example` إلى ملف خاص، أو استخدم بيئة الاختبار المعزولة الحالية دون لمس أي مشروع آخر.
+استخدم `.env.isolated` منفصلًا عن الإنتاج. لو بتجهّزه من `.env.example`، املأ بيانات الاتصال وكلمات مرور خاصة بالاختبار واضبط `PUBLIC_SITE_URL=http://localhost:18080` و`COOKIE_SECURE=false` و`SWAGGER_ENABLED=true` للاختبار المحلي فقط.
 
 ```sh
 docker compose --env-file .env.isolated -f compose.isolated.yaml up -d --build
@@ -40,15 +42,17 @@ docker compose --env-file .env.isolated -f compose.isolated.yaml up -d --build
 
 ## التشغيل الإنتاجي
 
-يتطلب Node.js 24 عند البناء خارج Docker. انسخ `.env.example` إلى `.env` واستبدل كل الأسرار.
+للتشغيل بدون Coolify، انسخ `.env.example` إلى `.env`، وولّد كلمتي مرور مستقلتين لـ `POSTGRES_PASSWORD` و`ADMIN_PASSWORD`، ثم املأ `DATABASE_URL` بكلمة مرور القاعدة حسب المثال في الملف. يتطلب البناء خارج Docker إصدار Node.js 24.
+
+للموقع الجديد اترك `BOOTSTRAP_CONTENT=true` لتهيئة المحتوى إذا كانت القاعدة فارغة. لو هتستورد من SQLite اضبطه على `false` قبل أول تشغيل وشغّل مهمة `migrate` وحدها ثم استورد البيانات قبل تشغيل باقي الخدمات.
 
 ```sh
 docker compose --env-file .env up -d --build
 ```
 
-المنفذ المنشور: 8080. مهمة `migrate` تطبّق ترحيلات Prisma وتنشئ المدير الأول ثم تتوقف. الاستيراد من SQLite خطوة قطع منفصلة بعد النسخ الاحتياطي، وليست جزءًا من كل تشغيل.
+مهمة `migrate` تطبّق ترحيلات Prisma وتنشئ المدير الأول وتهيّئ المحتوى عند تفعيل الخيار ثم تتوقف. الاستيراد من SQLite خطوة قطع منفصلة بعد النسخ الاحتياطي، وليست جزءًا من كل تشغيل.
 
-ضع TLS على Nginx أو موازن خارجي، واضبط `COOKIE_SECURE=true` و`PUBLIC_SITE_URL` على عنوان HTTPS النهائي. أبقِ `SWAGGER_ENABLED=false` في الإنتاج إلا عند الحاجة.
+المنفذ `127.0.0.1:8080` متاح على السيرفر نفسه فقط. وجّه إليه طلبات الدومينين من وكيل عكسي على نفس السيرفر ينهي TLS ويحوّل HTTP إلى HTTPS ويمرّر `Host` و`X-Forwarded-Proto`. استخدم `PUBLIC_SITE_URL=https://egyaus.com` و`COOKIE_SECURE=true` و`SWAGGER_ENABLED=false` في الإنتاج.
 
 ## الأسرار والحدود
 

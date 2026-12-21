@@ -21,5 +21,10 @@ export async function fetchProduct(id: string): Promise<Product | null> {
 }
 
 export function siteUrl() {
-  return process.env.PUBLIC_SITE_URL || 'http://localhost:18080';
+  const fallback = process.env.NODE_ENV === 'production' ? 'https://egyaus.com' : 'http://localhost:18080';
+  const url = new URL(process.env.PUBLIC_SITE_URL || fallback);
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
+    throw new Error('PUBLIC_SITE_URL must be an HTTP(S) origin without credentials, path, query or fragment.');
+  }
+  return url.origin;
 }
