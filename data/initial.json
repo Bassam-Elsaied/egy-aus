@@ -16,10 +16,18 @@
   "doctorTitle": "شخّص نباتك من صورة",
   "doctorIntro": "ارفع صورة ورقة النبات وهيقترح النموذج أقرب حالة من الصور اللي اتدرّب عليها.",
   "doctorButton": "ابدأ تشخيص النبات",
+  "careersTitle": "وظيفتك في الزراعة تبدأ هنا",
+  "careersIntro": "من المبيعات إلى الإنتاج والجودة: ابحث عن الوظيفة المناسبة وقدّم بسيرتك.",
+  "careersButton": "تصفّح الوظائف",
+  "servicesTitle": "خدمات تغذية النبات من الخلط للتوريد",
+  "servicesIntro": "خلط وتعبئة الأسمدة ومخصبات التربة والمبيدات الزراعية، مع توريد المركبات وتشخيص النبات.",
+  "servicesButton": "تعرّف على الخدمات",
   "footer": "المصرية الأسترالية للأسمدة والمخصبات",
   "showShop": true,
   "showAbout": true,
   "showDoctor": true,
+  "showCareers": true,
+  "showServices": true,
   "blocks": [],
   "products": [
     {

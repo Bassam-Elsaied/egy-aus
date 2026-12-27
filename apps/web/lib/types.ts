@@ -1,3 +1,16 @@
+export type ServiceAction = '' | 'shop' | 'doctor';
+
+export type Service = {
+  id: string;
+  title: string;
+  body: string;
+  details: string;
+  image: string;
+  video: string;
+  action: ServiceAction;
+  hidden?: boolean;
+};
+
 export type Product = {
   id: string;
   name: string;
@@ -49,10 +62,19 @@ export type SiteContent = {
   doctorTitle: string;
   doctorIntro: string;
   doctorButton: string;
+  careersTitle: string;
+  careersIntro: string;
+  careersButton: string;
+  servicesTitle: string;
+  servicesIntro: string;
+  servicesButton: string;
   footer: string;
   showShop: boolean;
   showAbout: boolean;
   showDoctor: boolean;
+  showCareers: boolean;
+  showServices: boolean;
+  services?: Service[];
   tool: string;
   seoTitle: string;
   seoDescription: string;
@@ -76,4 +98,36 @@ export type Order = {
   createdAt: string;
   whatsapp?: string;
   items: Array<{ productId: string; name: string; en: string; quantity: number; unitPrice: number; lineTotal: number }>;
+};
+
+export type EmploymentType = 'FULL_TIME' | 'PART_TIME' | 'CONTRACT' | 'INTERNSHIP';
+export type ApplicationStatus = 'NEW' | 'REVIEWED' | 'SHORTLISTED' | 'REJECTED' | 'HIRED';
+
+export type Job = {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  employmentType: EmploymentType;
+  description: string;
+  requirements: string;
+  createdAt: string;
+  published?: boolean;
+  sortOrder?: number;
+  applicationsCount?: number;
+};
+
+export type JobApplication = {
+  id: string;
+  jobId: string;
+  jobTitle: string;
+  department: string;
+  applicantName: string;
+  email: string;
+  phone: string;
+  coverLetter: string;
+  resumeOriginalName: string;
+  resumeSize: number;
+  status: ApplicationStatus;
+  createdAt: string;
 };

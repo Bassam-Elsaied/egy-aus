@@ -10,11 +10,14 @@ export class DashboardService {
   async overview(role: Role) {
     const result: Record<string, unknown> = {};
     if (canEditContent(role)) {
-      const [published, hidden] = await Promise.all([
+      const [published, hidden, jobs, applications] = await Promise.all([
         this.prisma.product.count({ where: { hidden: false } }),
         this.prisma.product.count({ where: { hidden: true } }),
+        this.prisma.job.count({ where: { published: true } }),
+        this.prisma.jobApplication.count({ where: { status: 'NEW' } }),
       ]);
       result.products = { published, hidden, total: published + hidden };
+      result.careers = { jobs, newApplications: applications };
     }
     if (canManageOrders(role)) {
       const statuses = Object.values(OrderStatus);

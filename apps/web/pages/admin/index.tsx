@@ -11,6 +11,7 @@ import styles from '@/styles/dashboard.module.css';
 
 type Overview = {
   products?: { published: number; hidden: number; total: number };
+  careers?: { jobs: number; newApplications: number };
   orders?: {
     NEW: number;
     CONFIRMED: number;
@@ -64,6 +65,8 @@ export default function AdminHome({ user }: { user: { role: string } }) {
             </>
           )}
           {data.products && <Stat label="إجمالي المنتجات" value={data.products.total} href="/admin/products" />}
+          {data.careers && <Stat label="وظائف منشورة" value={data.careers.jobs} href="/admin/jobs" />}
+          {data.careers && <Stat label="تقديمات جديدة" value={data.careers.newApplications} href="/admin/jobs?tab=applications" />}
           {data.products && !data.orders && (
             <>
               <Stat label="منتجات ظاهرة" value={data.products.published} href="/admin/products" />
@@ -103,11 +106,17 @@ export default function AdminHome({ user }: { user: { role: string } }) {
               <Link href="/admin/products">
                 المنتجات والأسعار <ArrowUpLeft size={18} />
               </Link>
+              <Link href="/admin/services">
+                تعديل وإضافة الخدمات <ArrowUpLeft size={18} />
+              </Link>
               <Link href="/admin/content">
                 صور الموقع والنصوص <ArrowUpLeft size={18} />
               </Link>
               <Link href="/admin/content?tab=gallery">
                 صور وفيديوهات الجالري <ArrowUpLeft size={18} />
+              </Link>
+              <Link href="/admin/jobs">
+                الوظائف والتقديمات <ArrowUpLeft size={18} />
               </Link>
             </section>
           )}

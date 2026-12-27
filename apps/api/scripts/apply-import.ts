@@ -42,10 +42,21 @@ export async function applyImport(snapshot: ImportSnapshot, mode: 'import' | 'in
           doctorTitle: content.doctorTitle,
           doctorIntro: content.doctorIntro,
           doctorButton: content.doctorButton,
+          careersTitle: content.careersTitle ?? 'وظيفتك في الزراعة تبدأ هنا',
+          careersIntro:
+            content.careersIntro ?? 'من المبيعات إلى الإنتاج والجودة: ابحث عن الوظيفة المناسبة وقدّم بسيرتك.',
+          careersButton: content.careersButton ?? 'تصفّح الوظائف',
+          servicesTitle: content.servicesTitle ?? 'خدمات تغذية النبات من الخلط للتوريد',
+          servicesIntro:
+            content.servicesIntro ??
+            'خلط وتعبئة الأسمدة ومخصبات التربة والمبيدات الزراعية، مع توريد المركبات وتشخيص النبات.',
+          servicesButton: content.servicesButton ?? 'تعرّف على الخدمات',
           footer: content.footer,
           showShop: content.showShop,
           showAbout: content.showAbout,
           showDoctor: content.showDoctor,
+          showCareers: content.showCareers ?? true,
+          showServices: content.showServices ?? true,
           tool: content.tool ?? '',
           copy: defaultCopy,
         },

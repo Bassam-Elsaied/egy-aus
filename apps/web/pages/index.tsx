@@ -3,6 +3,7 @@ import { GetServerSideProps } from "next";
 import { ArrowUpLeft, Mail, Phone, ScanLine } from "lucide-react";
 import { Catalog } from "@/components/store/catalog";
 import { Gallery } from "@/components/store/gallery";
+import { ServiceCards } from "@/components/store/service-cards";
 import { HomeEntrance } from "@/components/store/home-entrance";
 import { HomeHero, HomeIntro } from "@/components/store/home-hero";
 import { StorefrontShell } from "@/components/layouts/storefront-shell";
@@ -11,7 +12,7 @@ import { fetchPublished, siteUrl } from "@/lib/api";
 import { homeSeo } from "@/lib/home-seo";
 import { siteImage, videoPoster } from "@/lib/site-images";
 import type { Published } from "@/lib/types";
-import { sectionCopy } from "@/lib/section-copy";
+import { sectionCopy, servicesPage } from "@/lib/section-copy";
 import ui from "@/styles/store.module.css";
 import styles from "@/styles/home.module.css";
 
@@ -117,12 +118,31 @@ function Highlights({ content }: Pick<Published, "content">) {
   );
 }
 
+function ServicesTeaser({ content }: Pick<Published, "content">) {
+  const page = servicesPage(content);
+  return (
+    <section id="services" className={styles.services}>
+      <div className={styles.servicesHead}>
+        <p className={ui.label}>{page.nav}</p>
+        <h2 className={ui.title}>{page.title}</h2>
+        <p className={ui.description}>{page.intro}</p>
+      </div>
+      <ServiceCards items={page.items.slice(0, 3)} detailsLabel={page.detailsLabel} />
+      <a href="/services" className={ui.primary}>
+        {page.button}
+        <ArrowUpLeft size={20} aria-hidden />
+      </a>
+    </section>
+  );
+}
+
 function HomeSections({ content }: Pick<Published, "content">) {
   return (
     <>
       {content.showShop ? (
         <Catalog content={content} products={content.products} />
       ) : null}
+      {servicesPage(content).show ? <ServicesTeaser content={content} /> : null}
       {content.showDoctor ? (
         <section
           id="plant-doctor"

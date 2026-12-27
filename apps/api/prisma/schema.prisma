@@ -26,6 +26,21 @@ enum MediaKind {
   VIDEO
 }
 
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum ApplicationStatus {
+  NEW
+  REVIEWED
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
 model User {
   id           String    @id @default(cuid())
   username     String    @unique
@@ -71,10 +86,19 @@ model SiteContent {
   doctorTitle        String
   doctorIntro        String
   doctorButton       String
+  careersTitle       String   @default("وظيفتك في الزراعة تبدأ هنا")
+  careersIntro       String   @default("من المبيعات إلى الإنتاج والجودة: ابحث عن الوظيفة المناسبة وقدّم بسيرتك.")
+  careersButton      String   @default("تصفّح الوظائف")
+  servicesTitle      String   @default("خدمات تغذية النبات من الخلط للتوريد")
+  servicesIntro      String   @default("خلط وتعبئة الأسمدة ومخصبات التربة والمبيدات الزراعية، مع توريد المركبات وتشخيص النبات.")
+  servicesButton     String   @default("تعرّف على الخدمات")
   footer             String
   showShop           Boolean
   showAbout          Boolean
   showDoctor         Boolean
+  showCareers        Boolean  @default(true)
+  showServices       Boolean  @default(true)
+  services           Json?
   tool               String   @default("")
   seoTitle           String   @default("")
   seoDescription     String   @default("")
@@ -159,4 +183,44 @@ model OrderItem {
   order     Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
 
   @@index([orderId])
+}
+
+model Job {
+  id             String           @id @default(cuid())
+  title          String
+  department     String
+  location       String
+  employmentType EmploymentType   @default(FULL_TIME)
+  description    String
+  requirements   String           @default("")
+  published      Boolean          @default(true)
+  sortOrder      Int              @default(0)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  applications   JobApplication[]
+
+  @@index([published, sortOrder])
+  @@index([department])
+}
+
+model JobApplication {
+  id                 String            @id @default(cuid())
+  jobId              String
+  applicantName      String
+  email              String
+  phone              String
+  coverLetter        String            @default("")
+  resumeFilename     String
+  resumeOriginalName String
+  resumeMimeType     String
+  resumeSize         Int
+  status             ApplicationStatus @default(NEW)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  job                Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, email])
+  @@index([createdAt])
+  @@index([status])
+  @@index([jobId])
 }

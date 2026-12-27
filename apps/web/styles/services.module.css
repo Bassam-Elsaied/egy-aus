@@ -1,0 +1,131 @@
+.page {
+  --store-title-size: clamp(2rem, 4vw, 4.25rem);
+  --store-description-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  padding-inline: var(--gutter);
+  color: var(--canopy);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  padding-block: 0.4rem clamp(2rem, 4vw, 3.5rem);
+}
+
+.heroCopy {
+  display: grid;
+  justify-items: start;
+  gap: 1.05rem;
+}
+
+.intro {
+  max-width: 42rem;
+}
+
+.heroMedia {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #091b20;
+}
+
+.heroMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail {
+  padding: 0 var(--gutter) var(--section-space);
+  color: var(--canopy);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: start;
+}
+
+.stage {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #091b20;
+}
+
+.stage :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  display: grid;
+  justify-items: start;
+  gap: 1.35rem;
+  align-self: center;
+  padding-block: 0.5rem;
+}
+
+.lead {
+  margin: 0;
+}
+
+.details {
+  max-width: 58ch;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.related {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.4rem);
+  margin-top: var(--section-space);
+}
+
+.related h2 {
+  --store-title-size: clamp(1.6rem, 2.6vw, 2.6rem);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+  padding-block: var(--section-space);
+}
+
+.contact h2 {
+  --store-title-size: clamp(1.7rem, 3vw, 3rem);
+  margin-top: 0.85rem;
+}
+
+.contact p {
+  margin-top: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: start;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .contact,
+  .product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding-top: 0.2rem;
+  }
+
+  .info {
+    padding: 0;
+    gap: 1.1rem;
+  }
+}

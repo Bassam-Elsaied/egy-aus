@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { MouseEvent, ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Boxes, LayoutDashboard, LogOut, Moon, Package, Settings, ShoppingBag, Sprout, Sun, ArrowUpLeft } from 'lucide-react';
+import { Boxes, Briefcase, Handshake, LayoutDashboard, LogOut, Moon, Package, Settings, ShoppingBag, Sprout, Sun, ArrowUpLeft } from 'lucide-react';
 import { adminFetch } from '@/lib/admin';
 import { useToast } from '@/components/ui/toast';
 import styles from '@/styles/admin.module.css';
@@ -13,6 +13,8 @@ import styles from '@/styles/admin.module.css';
 const links = [
   { href: '/admin', label: 'نظرة عامة', icon: LayoutDashboard, roles: ['ADMIN', 'CONTENT_EDITOR', 'ORDER_MANAGER'] },
   { href: '/admin/products', label: 'المنتجات', icon: Package, roles: ['ADMIN', 'CONTENT_EDITOR'] },
+  { href: '/admin/services', label: 'الخدمات', icon: Handshake, roles: ['ADMIN', 'CONTENT_EDITOR'] },
+  { href: '/admin/jobs', label: 'التوظيف', icon: Briefcase, roles: ['ADMIN', 'CONTENT_EDITOR'] },
   { href: '/admin/content', label: 'المحتوى', icon: Boxes, roles: ['ADMIN', 'CONTENT_EDITOR'] },
   { href: '/admin/orders', label: 'الطلبات', icon: ShoppingBag, roles: ['ADMIN', 'ORDER_MANAGER'] },
   { href: '/admin/settings', label: 'الإعدادات', icon: Settings, roles: ['ADMIN', 'CONTENT_EDITOR'] },

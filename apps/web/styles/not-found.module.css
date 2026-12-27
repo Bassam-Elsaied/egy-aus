@@ -1,0 +1,387 @@
+.page {
+  --store-title-size: clamp(2rem, 4.4vw, 4.4rem);
+  --store-description-size: clamp(1.05rem, 1.35vw, 1.28rem);
+  color: white;
+  background: var(--color-canopy);
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 4.5rem);
+  padding: clamp(2.4rem, 6vw, 5.5rem) var(--gutter, 1.5rem) clamp(3rem, 7vw, 6rem);
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 18% 12%, rgb(251 152 38 / 20%), transparent 28%),
+    radial-gradient(circle at 86% 78%, rgb(113 155 67 / 22%), transparent 32%),
+    linear-gradient(180deg, #0b2830 0%, var(--color-canopy) 48%, #0a242c 100%);
+}
+
+.glow {
+  position: absolute;
+  inset: auto 50% 8% auto;
+  width: min(42rem, 90vw);
+  height: min(18rem, 40vw);
+  translate: 50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(251 152 38 / 18%), transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: pulse 5.5s ease-in-out infinite;
+}
+
+.leaf {
+  position: absolute;
+  z-index: 0;
+  width: min(28vw, 16rem);
+  height: auto;
+  opacity: 0.22;
+  pointer-events: none;
+  filter: saturate(0.85);
+  animation: drift 11s ease-in-out infinite;
+}
+
+.leafA {
+  top: 8%;
+  inset-inline-start: -4%;
+  rotate: -18deg;
+}
+
+.leafB {
+  top: 18%;
+  inset-inline-end: -6%;
+  width: min(24vw, 13rem);
+  rotate: 22deg;
+  animation-delay: -3.5s;
+  animation-duration: 13s;
+}
+
+.leafC {
+  bottom: 6%;
+  inset-inline-start: 8%;
+  width: min(22vw, 12rem);
+  rotate: 12deg;
+  animation-delay: -6s;
+  animation-duration: 14s;
+}
+
+.leafD {
+  right: 10%;
+  bottom: 12%;
+  width: min(18vw, 10rem);
+  rotate: -28deg;
+  animation-delay: -1.8s;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.05rem;
+  width: min(40rem, 100%);
+  min-width: 0;
+}
+
+.digits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.15rem, 1.2vw, 0.7rem);
+  margin-bottom: 0.4rem;
+  direction: ltr;
+  font-family: var(--font-latin), Inter, "Segoe UI", sans-serif;
+  font-size: clamp(5.4rem, 18vw, 10.5rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  color: #f7f6f0;
+}
+
+.digit {
+  display: inline-block;
+  text-shadow: 0 18px 40px rgb(0 0 0 / 28%);
+  animation: rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.digit:last-child {
+  animation-delay: 0.12s;
+}
+
+.zero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 0.92em;
+  height: 0.92em;
+  animation: rise 0.85s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sprout {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.soil {
+  transform-origin: 60px 96px;
+  animation: soilIn 0.7s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.stem {
+  fill: none;
+  stroke: #8fbf55;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-dasharray: 62;
+  stroke-dashoffset: 62;
+  animation: grow 1s 0.55s ease-out forwards;
+}
+
+.leafLeft,
+.leafRight {
+  transform-box: fill-box;
+  opacity: 0;
+}
+
+.leafLeft {
+  fill: #719b43;
+  transform-origin: 100% 100%;
+  animation: unfurlLeft 0.7s 1.15s cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+}
+
+.leafRight {
+  fill: #8fbf55;
+  transform-origin: 0% 100%;
+  animation: unfurlRight 0.7s 1.28s cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+}
+
+.bud {
+  fill: #fb9826;
+  transform-origin: 60px 38px;
+  opacity: 0;
+  animation: budIn 0.45s 1.55s ease-out forwards;
+}
+
+.plant {
+  transform-origin: 60px 92px;
+  animation: sway 4.8s 1.8s ease-in-out infinite;
+}
+
+.copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-width: 0;
+  animation: fadeUp 0.7s 0.55s both;
+}
+
+.copy :global(h1) {
+  color: white;
+}
+
+.copy .lead {
+  width: 100%;
+  max-width: min(36rem, 100%);
+  color: rgb(247 246 240 / 86%);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  margin-top: 0.55rem;
+  animation: fadeUp 0.7s 0.75s both;
+}
+
+.home,
+.shop,
+.doctor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.8rem clamp(1rem, 2vw, 1.8rem);
+  border-radius: 5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.home {
+  background: white;
+  color: var(--color-canopy);
+}
+
+.shop,
+.doctor {
+  border: 1px solid rgb(255 255 255 / 32%);
+  color: white;
+}
+
+.home:hover,
+.shop:hover,
+.doctor:hover {
+  transform: translateY(-2px);
+}
+
+.home:hover {
+  background: var(--color-sunrise);
+}
+
+.shop:hover,
+.doctor:hover {
+  border-color: var(--color-sunrise);
+  color: var(--color-sunrise);
+}
+
+.home svg,
+.shop svg,
+.doctor svg {
+  transition: transform 0.25s;
+}
+
+.home:hover svg {
+  transform: translateX(4px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes soilIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes unfurlLeft {
+  from {
+    opacity: 0;
+    transform: rotate(28deg) scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes unfurlRight {
+  from {
+    opacity: 0;
+    transform: rotate(-28deg) scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes budIn {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0.8rem, -1.1rem, 0) rotate(4deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 640px) {
+  .leafC,
+  .leafD {
+    display: none;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .home,
+  .shop,
+  .doctor {
+    width: min(100%, 18rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stem {
+    stroke-dashoffset: 0;
+  }
+
+  .leafLeft,
+  .leafRight,
+  .bud,
+  .soil {
+    opacity: 1;
+  }
+}

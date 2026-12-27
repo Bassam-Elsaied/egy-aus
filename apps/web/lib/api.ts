@@ -1,4 +1,4 @@
-import type { Published, Product } from './types';
+import type { Job, Published, Product } from './types';
 
 function apiBase() {
   if (typeof window === 'undefined') return process.env.API_INTERNAL_URL || 'http://127.0.0.1:3001';
@@ -17,6 +17,20 @@ export async function fetchProduct(id: string): Promise<Product | null> {
   const response = await fetch(`${apiBase()}/api/v1/products/${id}`, { cache: 'no-store' });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error('تعذر تحميل المنتج.');
+  return response.json();
+}
+
+export async function fetchJobs(): Promise<Job[]> {
+  const response = await fetch(`${apiBase()}/api/v1/jobs`, { cache: 'no-store' });
+  if (response.status === 404) return [];
+  if (!response.ok) throw new Error('تعذر تحميل الوظائف.');
+  return response.json();
+}
+
+export async function fetchJob(id: string): Promise<Job | null> {
+  const response = await fetch(`${apiBase()}/api/v1/jobs/${encodeURIComponent(id)}`, { cache: 'no-store' });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('تعذر تحميل الوظيفة.');
   return response.json();
 }
 

@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { ContentModule } from './content/content.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { HealthController } from './health/health.controller';
+import { JobsModule } from './jobs/jobs.module';
 import { MediaModule } from './media/media.module';
 import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -19,6 +20,7 @@ import { ProductsModule } from './products/products.module';
     ProductsModule,
     MediaModule,
     OrdersModule,
+    JobsModule,
     DashboardModule,
   ],
   controllers: [HealthController],

@@ -39,10 +39,18 @@ export type LegacyContent = {
   doctorTitle: string;
   doctorIntro: string;
   doctorButton: string;
+  careersTitle?: string;
+  careersIntro?: string;
+  careersButton?: string;
+  servicesTitle?: string;
+  servicesIntro?: string;
+  servicesButton?: string;
   footer: string;
   showShop: boolean;
   showAbout: boolean;
   showDoctor: boolean;
+  showCareers?: boolean;
+  showServices?: boolean;
   tool?: string;
   blocks: LegacyBlock[];
   products: LegacyProduct[];

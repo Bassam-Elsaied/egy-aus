@@ -7,11 +7,15 @@ export function contentMediaIds(
   products: Record<string, unknown>[],
   blocks: Record<string, unknown>[],
 ) {
+  const services = Array.isArray(site.services) ? site.services : [];
   const refs = [
     site.logo, site.heroImage, site.heroVideo, site.heroPoster,
     ...Object.values(site.copy ?? {}),
     ...products.flatMap(({ img, video }) => [img, video]),
     ...blocks.flatMap(({ image, video }) => [image, video]),
+    ...services.flatMap((service) =>
+      service && typeof service === 'object' ? [(service as { image?: unknown }).image, (service as { video?: unknown }).video] : [],
+    ),
   ];
   const ids = new Set<string>();
   for (const ref of refs) {
@@ -21,6 +25,7 @@ export function contentMediaIds(
 }
 
 const publicPath = /^\/(product-\d+\.webp|logo\.webp|fields\.webp)$/;
+const publicAsset = /^\/[a-z0-9/_-]+\.(webp|png|jpe?g)$/i;
 const https = /^https:\/\/[^\s<>"']+$/i;
 const dataImage = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]{1,125000}$/;
 
@@ -31,6 +36,8 @@ const imageSlots = new Set([
   'doctor',
   'about',
   'doctorPage',
+  'services',
+  'servicesPage',
   'footer',
   'grove',
   'canopy',
@@ -57,8 +64,22 @@ export function isImageRef(value: string) {
     publicPath.test(value) ||
     mediaPath.test(value) ||
     (value.length <= 1200 && https.test(value)) ||
+    publicAsset.test(value) ||
     dataImage.test(value)
   );
+}
+
+const serviceImageKey = /^servicesItem[1-6]Image$/;
+const serviceVideoKey = /^servicesItem[1-6]Video$/;
+
+export function validServiceMedia(copy: unknown) {
+  if (copy === undefined) return true;
+  if (!copy || typeof copy !== 'object' || Array.isArray(copy)) return false;
+  return Object.entries(copy).every(([key, value]) => {
+    if (serviceImageKey.test(key)) return typeof value === 'string' && (!value || isImageRef(value));
+    if (serviceVideoKey.test(key)) return typeof value === 'string' && isVideoRef(value);
+    return true;
+  });
 }
 
 export function isVideoRef(value: string) {

@@ -87,6 +87,20 @@
 }
 
 .about { padding: var(--section-space) var(--gutter); grid-template-columns: 5fr 7fr; }
+.services {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding: var(--section-space) var(--gutter);
+}
+.servicesHead {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
+.services > a { justify-self: center; }
 .about .featureCopy { padding-block: 2rem; padding-inline-end: 0; }
 
 @media (max-width: 760px) {

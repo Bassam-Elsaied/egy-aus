@@ -23,10 +23,12 @@ type NavigationProps = {
 
 function sectionLinks(content: SiteContent) {
   return [
-    { id: 'shop', label: content.copy.navShop, show: content.showShop },
-    { id: 'plant-doctor', label: content.copy.navDoctor, show: content.showDoctor },
-    { id: 'about', label: content.copy.navAbout, show: content.showAbout },
-    { id: 'gallery', label: sectionCopy(content).galleryTitle, show: Boolean(content.gallery?.length) },
+    { id: 'shop', href: '/#shop', label: content.copy.navShop, show: content.showShop },
+    { id: 'services', href: '/services', label: content.copy.navServices || sectionCopy(content).navServices, show: content.showServices !== false },
+    { id: 'careers', href: '/careers', label: content.copy.navCareers, show: content.showCareers },
+    { id: 'plant-doctor', href: '/#plant-doctor', label: content.copy.navDoctor, show: content.showDoctor },
+    { id: 'about', href: '/#about', label: content.copy.navAbout, show: content.showAbout },
+    { id: 'gallery', href: '/#gallery', label: sectionCopy(content).galleryTitle, show: Boolean(content.gallery?.length) },
   ].filter((item) => item.show);
 }
 
@@ -77,8 +79,8 @@ function StoreNavigation({ content, overHero, currentSection }: NavigationProps)
     };
   }, [overHero, content]);
 
-  const navigation = links.map(({ id, label }) => (
-    <a key={id} href={`/#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>
+  const navigation = links.map(({ id, href, label }) => (
+    <a key={id} href={href} aria-current={active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>
       {label}
     </a>
   ));
@@ -138,8 +140,8 @@ function StoreFooter({ content }: { content: SiteContent }) {
       <div className={styles.columns}>
         <Brand content={content} />
         <nav aria-label="روابط التذييل">
-          {sectionLinks(content).map(({ id, label }) => (
-            <a key={id} href={`/#${id}`}>
+          {sectionLinks(content).map(({ id, href, label }) => (
+            <a key={id} href={href}>
               {label}
             </a>
           ))}

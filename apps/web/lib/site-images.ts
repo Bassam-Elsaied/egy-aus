@@ -11,6 +11,8 @@ export const pageImages = {
   doctor: ['قسم تشخيص النبات', '/leaf-detail.webp', 'مربّع'],
   about: ['قسم عن الشركة', '/fields.webp', 'رأسي · 3:4'],
   doctorPage: ['صفحة فحص النبات', '/leaf-detail.webp', 'مربّع'],
+  services: ['قسم الخدمات', '/hero-wheat.webp', 'مربّع'],
+  servicesPage: ['صفحة الخدمات', '/hero-harvest.webp', 'أفقي · 16:10'],
   footer: ['بانوراما التذييل', '/farm-banner.webp', 'عريض · 4:1'],
 } as const;
 

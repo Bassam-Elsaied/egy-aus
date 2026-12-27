@@ -6,6 +6,8 @@ import {
   GalleryHorizontal,
   Images,
   LayoutPanelTop,
+  Briefcase,
+  Handshake,
   Leaf,
   MonitorPlay,
   PanelBottom,
@@ -47,6 +49,12 @@ type TextKey =
   | 'doctorTitle'
   | 'doctorIntro'
   | 'doctorButton'
+  | 'careersTitle'
+  | 'careersIntro'
+  | 'careersButton'
+  | 'servicesTitle'
+  | 'servicesIntro'
+  | 'servicesButton'
   | 'aboutTitle'
   | 'about'
   | 'footer'
@@ -61,7 +69,7 @@ type Section = {
   description: string;
   fields: TextField[];
   image?: keyof typeof pageImages;
-  visibility?: 'showShop' | 'showDoctor' | 'showAbout';
+  visibility?: 'showShop' | 'showDoctor' | 'showAbout' | 'showCareers' | 'showServices';
 };
 
 const sections: Section[] = [
@@ -94,7 +102,9 @@ const sections: Section[] = [
       ['brand', 'اسم الشركة'],
       ['copy.navHome', 'رابط الرئيسية'],
       ['copy.navShop', 'رابط المتجر'],
+      ['copy.navServices', 'رابط الخدمات'],
       ['copy.navDoctor', 'رابط التشخيص'],
+      ['copy.navCareers', 'رابط الوظائف'],
       ['copy.navAbout', 'رابط الشركة'],
       ['copy.cartOpen', 'زر السلة'],
     ],
@@ -144,6 +154,42 @@ const sections: Section[] = [
       ['doctorTitle', 'عنوان التشخيص'],
       ['doctorIntro', 'وصف التشخيص', 'long'],
       ['doctorButton', 'نص زر التشخيص'],
+    ],
+  },
+  {
+    value: 'careers',
+    label: 'التوظيف',
+    icon: Briefcase,
+    visibility: 'showCareers',
+    description: 'صفحة الوظائف في الموقع. تقدر تخفيها بالكامل من هنا، وتضيف الوظائف والتقديمات من صفحة التوظيف.',
+    fields: [
+      ['careersTitle', 'عنوان الصفحة'],
+      ['careersIntro', 'وصف الصفحة', 'long'],
+      ['careersButton', 'نص زر التوظيف'],
+      ['copy.careersEyebrow', 'السطر فوق العنوان'],
+      ['copy.careersSearchPlaceholder', 'نص البحث'],
+      ['copy.careersEmpty', 'رسالة عدم وجود وظائف'],
+      ['copy.careersApply', 'زر التقديم'],
+    ],
+  },
+  {
+    value: 'services',
+    label: 'الخدمات',
+    icon: Handshake,
+    image: 'servicesPage',
+    visibility: 'showServices',
+    description: 'عنوان صفحة الخدمات ونصوصها. تعديل الكروت وإضافة خدمات جديدة من صفحة الخدمات.',
+    fields: [
+      ['servicesTitle', 'عنوان الصفحة'],
+      ['servicesIntro', 'وصف الصفحة', 'long'],
+      ['copy.servicesMore', 'زر عرض المزيد'],
+      ['copy.serviceDetails', 'رابط تفاصيل الخدمة'],
+      ['copy.servicesRelated', 'عنوان الخدمات التانية'],
+      ['copy.servicesEyebrow', 'السطر فوق العنوان'],
+      ['copy.servicesShopLink', 'رابط المتجر من الخدمات'],
+      ['copy.servicesDoctorLink', 'رابط التشخيص من الخدمات'],
+      ['copy.servicesContactTitle', 'عنوان التواصل'],
+      ['copy.servicesContactBody', 'نص التواصل', 'long'],
     ],
   },
   {
@@ -224,7 +270,7 @@ const sections: Section[] = [
 ];
 
 const cards = ['shopTile', 'doctorTile', 'aboutTile'] as const;
-const limits: Partial<Record<TextKey, number>> = { about: 2500, intro: 600, doctorIntro: 600 };
+const limits: Partial<Record<TextKey, number>> = { about: 2500, intro: 600, doctorIntro: 600, careersIntro: 600, servicesIntro: 600 };
 
 function fieldValue(draft: SiteContent, key: TextField[0]): string {
   if (!key.startsWith('copy.')) return draft[key as TextKey];
@@ -308,7 +354,7 @@ function SectionEditor({ section, draft, onChange }: EditorProps & { section: Se
         {visibility && (
           <Switch
             label="إظهار القسم"
-            checked={draft[visibility]}
+            checked={visibility === 'showServices' ? draft.showServices !== false : draft[visibility]}
             onCheckedChange={(checked) => onChange({ ...draft, [visibility]: checked })}
           />
         )}
@@ -351,8 +397,22 @@ function SectionEditor({ section, draft, onChange }: EditorProps & { section: Se
                 تعديل المنتجات وصورها <ArrowUpLeft size={17} />
               </a>
             )}
+            {value === 'careers' && (
+              <a href="/admin/jobs" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                إدارة الوظائف والتقديمات <ArrowUpLeft size={17} />
+              </a>
+            )}
+            {value === 'services' && (
+              <a href="/admin/services" className={styles.link}>
+                تعديل وإضافة الخدمات <ArrowUpLeft size={17} />
+              </a>
+            )}
           </div>
-          {image && <div className={styles.media}>{picture(image)}</div>}
+          {image && (
+            <div className={styles.media}>
+              {picture(image)}
+            </div>
+          )}
           {value === 'intro' && (
             <div className={styles.quote}>
               <strong>
@@ -406,8 +466,17 @@ export default function AdminContent({ user }: { user: { role: string } }) {
   useEffect(() => {
     adminFetch('/api/v1/admin/content')
       .then((payload: Published) => {
-        setData(payload);
-        setDraft(payload.content);
+        const content = {
+          ...payload.content,
+          servicesTitle: payload.content.servicesTitle || 'خدمات تغذية النبات من الخلط للتوريد',
+          servicesIntro:
+            payload.content.servicesIntro ||
+            'خلط وتعبئة الأسمدة ومخصبات التربة والمبيدات الزراعية، مع توريد المركبات وتشخيص النبات.',
+          servicesButton: payload.content.servicesButton || 'تعرّف على الخدمات',
+          showServices: payload.content.showServices !== false,
+        };
+        setData({ ...payload, content });
+        setDraft(content);
       })
       .catch((err) => setError(err.message));
   }, []);

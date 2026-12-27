@@ -1,5 +1,6 @@
 import { GetServerSideProps } from 'next';
 import { fetchPublished, siteUrl } from '@/lib/api';
+import { servicesPage } from '@/lib/section-copy';
 
 export default function Sitemap() {
   return null;
@@ -10,6 +11,11 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const base = siteUrl();
   const urls = [`${base}/`];
   if (data.content.showDoctor) urls.push(`${base}/plant-doctor`);
+  if (data.content.showServices !== false) {
+    urls.push(`${base}/services`);
+    for (const service of servicesPage(data.content).items) urls.push(`${base}/services/${service.id}`);
+  }
+  if (data.content.showCareers) urls.push(`${base}/careers`);
   if (data.content.showShop) {
     for (const product of data.content.products) urls.push(`${base}/products/${product.id}`);
   }

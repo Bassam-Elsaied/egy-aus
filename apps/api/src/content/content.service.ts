@@ -2,7 +2,8 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { defaultCopy, SiteCopy } from '../copy';
-import { contentMediaIds, isHttpsOrEmpty, isImageRef, isVideoRef, publicMediaUrl, validPageImages } from './media-ref';
+import { contentMediaIds, isHttpsOrEmpty, isImageRef, isVideoRef, publicMediaUrl, validPageImages, validServiceMedia } from './media-ref';
+import { resolveServices, validServices } from './services';
 
 const text = (value: unknown, max: number, required = true) =>
   typeof value === 'string' && value.length <= max && (!required || value.trim().length > 0);
@@ -79,10 +80,22 @@ export class ContentService {
           doctorTitle: String(payload.doctorTitle).trim(),
           doctorIntro: String(payload.doctorIntro).trim(),
           doctorButton: String(payload.doctorButton).trim(),
+          careersTitle: String(payload.careersTitle).trim(),
+          careersIntro: String(payload.careersIntro).trim(),
+          careersButton: String(payload.careersButton).trim(),
+          servicesTitle: String(payload.servicesTitle).trim(),
+          servicesIntro: String(payload.servicesIntro).trim(),
+          servicesButton: String(payload.servicesButton).trim(),
           footer: String(payload.footer).trim(),
           showShop: Boolean(payload.showShop),
           showAbout: Boolean(payload.showAbout),
           showDoctor: Boolean(payload.showDoctor),
+          showCareers: Boolean(payload.showCareers),
+          showServices: Boolean(payload.showServices),
+          services:
+            payload.services === undefined
+              ? current.services ?? undefined
+              : (resolveServices(payload.services, copy) as Prisma.InputJsonValue),
           tool: String(payload.tool ?? '').trim(),
           seoTitle: String(payload.seoTitle ?? '').trim(),
           seoDescription: String(payload.seoDescription ?? '').trim(),
@@ -171,10 +184,26 @@ export class ContentService {
         doctorTitle: site.doctorTitle,
         doctorIntro: site.doctorIntro,
         doctorButton: site.doctorButton,
+        careersTitle: site.careersTitle,
+        careersIntro: site.careersIntro,
+        careersButton: site.careersButton,
+        servicesTitle: site.servicesTitle,
+        servicesIntro: site.servicesIntro,
+        servicesButton: site.servicesButton,
         footer: site.footer,
         showShop: site.showShop,
         showAbout: site.showAbout,
         showDoctor: site.showDoctor,
+        showCareers: site.showCareers,
+        showServices: site.showServices,
+        services: resolveServices(site.services, copy)
+          .filter((service) => admin || !service.hidden)
+          .map((service) => ({
+            ...service,
+            image: publicMediaUrl(service.image),
+            video: publicMediaUrl(service.video),
+            hidden: admin ? service.hidden : undefined,
+          })),
         tool: site.tool,
         seoTitle: site.seoTitle,
         seoDescription: site.seoDescription,
@@ -226,15 +255,38 @@ export class ContentService {
       'doctorTitle',
       'doctorIntro',
       'doctorButton',
+      'careersTitle',
+      'careersIntro',
+      'careersButton',
+      'servicesTitle',
+      'servicesIntro',
+      'servicesButton',
       'footer',
     ];
     for (const key of required) {
-      if (!text(payload[key], key === 'about' ? 2500 : key === 'intro' || key === 'doctorIntro' ? 600 : 1200)) {
+      if (
+        !text(
+          payload[key],
+          key === 'about'
+            ? 2500
+            : key === 'intro' || key === 'doctorIntro' || key === 'careersIntro' || key === 'servicesIntro'
+              ? 600
+              : 1200,
+        )
+      ) {
         throw new BadRequestException('راجع بيانات المحتوى.');
       }
     }
-    if (!validPageImages(payload.copy) || !isImageRef(String(payload.logo)) || !isImageRef(String(payload.heroImage))) {
+    if (!validPageImages(payload.copy) || !validServiceMedia(payload.copy) || !isImageRef(String(payload.logo)) || !isImageRef(String(payload.heroImage))) {
       throw new BadRequestException('راجع روابط الصور.');
+    }
+    if (!validServices(payload.services)) throw new BadRequestException('راجع بيانات الخدمات.');
+    if (Array.isArray(payload.services)) {
+      for (const service of payload.services as Array<Record<string, unknown>>) {
+        if (!isImageRef(String(service.image ?? '')) || !isVideoRef(String(service.video ?? ''))) {
+          throw new BadRequestException('راجع وسائط الخدمة.');
+        }
+      }
     }
     if (payload.heroPoster && !isImageRef(String(payload.heroPoster))) throw new BadRequestException('راجع صورة غلاف الفيديو.');
     if (!isVideoRef(String(payload.heroVideo ?? ''))) throw new BadRequestException('راجع رابط الفيديو.');
