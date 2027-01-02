@@ -16,6 +16,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     for (const service of servicesPage(data.content).items) urls.push(`${base}/services/${service.id}`);
   }
   if (data.content.showCareers) urls.push(`${base}/careers`);
+  if (data.content.showConsult !== false) urls.push(`${base}/consult`);
   if (data.content.showShop) {
     for (const product of data.content.products) urls.push(`${base}/products/${product.id}`);
   }

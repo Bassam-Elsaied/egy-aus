@@ -1,0 +1,37 @@
+.requests {
+  min-width: 52rem;
+}
+
+.phone a {
+  display: inline-block;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .requests,
+  .requests tbody {
+    min-width: 0;
+  }
+
+  .requests .phone {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .requests .consult {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .requests .date {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .requests .actions {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+}

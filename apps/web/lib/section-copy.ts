@@ -88,6 +88,7 @@ export function sectionCopy({ copy, shopTitle, aboutTitle }: SiteContent) {
     backTop: copy.backTop || 'أعلى الصفحة',
     showAllProducts: copy.showAllProducts || 'عرض كل المركبات',
     navServices: copy.navServices || 'الخدمات',
+    navConsult: copy.navConsult || 'الاستشارة',
     servicesEyebrow: copy.servicesEyebrow || 'خدماتنا',
     servicesMore: copy.servicesMore || 'عرض المزيد',
     serviceDetails: copy.serviceDetails || 'تفاصيل الخدمة',

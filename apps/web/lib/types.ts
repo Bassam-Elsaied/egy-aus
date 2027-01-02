@@ -68,12 +68,16 @@ export type SiteContent = {
   servicesTitle: string;
   servicesIntro: string;
   servicesButton: string;
+  consultTitle: string;
+  consultIntro: string;
+  consultButton: string;
   footer: string;
   showShop: boolean;
   showAbout: boolean;
   showDoctor: boolean;
   showCareers: boolean;
   showServices: boolean;
+  showConsult: boolean;
   services?: Service[];
   tool: string;
   seoTitle: string;
@@ -129,5 +133,70 @@ export type JobApplication = {
   resumeOriginalName: string;
   resumeSize: number;
   status: ApplicationStatus;
+  createdAt: string;
+};
+
+export type ConsultStatus = 'NEW' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED';
+
+export type ConsultCategory = {
+  id: string;
+  title: string;
+  body: string;
+  image: string;
+  hidden?: boolean;
+  sortOrder?: number;
+};
+
+export type ConsultPackage = {
+  id: string;
+  title: string;
+  body: string;
+  duration: string;
+  price: number;
+  requiresPhoto: boolean;
+  hidden?: boolean;
+  sortOrder?: number;
+};
+
+export type ConsultExpert = {
+  id: string;
+  name: string;
+  title: string;
+  specialty: string;
+  years: number;
+  image: string;
+  available: boolean;
+  hidden?: boolean;
+  sortOrder?: number;
+};
+
+export type ConsultCatalog = {
+  title: string;
+  intro: string;
+  button: string;
+  categories: ConsultCategory[];
+  packages: ConsultPackage[];
+  experts: ConsultExpert[];
+};
+
+export type ConsultRequest = {
+  id: string;
+  number: string;
+  status: ConsultStatus;
+  customerName: string;
+  phone: string;
+  location: string;
+  crop: string;
+  notes: string;
+  categoryId: string;
+  categoryTitle: string;
+  packageId: string;
+  packageTitle: string;
+  packagePrice: number;
+  expertId: string;
+  expertName: string;
+  hasPhoto: boolean;
+  photoOriginalName?: string;
+  photoSize?: number;
   createdAt: string;
 };

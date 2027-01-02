@@ -1,4 +1,4 @@
-import type { Job, Published, Product } from './types';
+import type { ConsultCatalog, Job, Published, Product } from './types';
 
 function apiBase() {
   if (typeof window === 'undefined') return process.env.API_INTERNAL_URL || 'http://127.0.0.1:3001';
@@ -31,6 +31,13 @@ export async function fetchJob(id: string): Promise<Job | null> {
   const response = await fetch(`${apiBase()}/api/v1/jobs/${encodeURIComponent(id)}`, { cache: 'no-store' });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error('تعذر تحميل الوظيفة.');
+  return response.json();
+}
+
+export async function fetchConsult(): Promise<ConsultCatalog | null> {
+  const response = await fetch(`${apiBase()}/api/v1/consult`, { cache: 'no-store' });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('تعذر تحميل صفحة الاستشارة.');
   return response.json();
 }
 

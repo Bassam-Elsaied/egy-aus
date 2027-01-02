@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './auth/auth.module';
+import { ConsultModule } from './consult/consult.module';
 import { ContentModule } from './content/content.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { HealthController } from './health/health.controller';
@@ -21,6 +22,7 @@ import { ProductsModule } from './products/products.module';
     MediaModule,
     OrdersModule,
     JobsModule,
+    ConsultModule,
     DashboardModule,
   ],
   controllers: [HealthController],

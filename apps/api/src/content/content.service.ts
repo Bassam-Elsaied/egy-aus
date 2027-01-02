@@ -46,6 +46,9 @@ export class ContentService {
   }
 
   async publish(revision: number, payload: Record<string, unknown>) {
+    payload.consultTitle = payload.consultTitle ?? 'خبير التغذية على بُعد خطوتين';
+    payload.consultIntro = payload.consultIntro ?? 'اختار المشكلة، وبعدين طريقة الرد. السعر ووقت التواصل ظاهرين قبل ما تبعت الطلب.';
+    payload.consultButton = payload.consultButton ?? 'احجز استشارة';
     this.assertPayload(payload);
     const current = await this.prisma.siteContent.findUnique({ where: { id: 1 } });
     if (!current) throw new NotFoundException('المحتوى غير متاح.');
@@ -86,12 +89,16 @@ export class ContentService {
           servicesTitle: String(payload.servicesTitle).trim(),
           servicesIntro: String(payload.servicesIntro).trim(),
           servicesButton: String(payload.servicesButton).trim(),
+          consultTitle: String(payload.consultTitle ?? current.consultTitle).trim(),
+          consultIntro: String(payload.consultIntro ?? current.consultIntro).trim(),
+          consultButton: String(payload.consultButton ?? current.consultButton).trim(),
           footer: String(payload.footer).trim(),
           showShop: Boolean(payload.showShop),
           showAbout: Boolean(payload.showAbout),
           showDoctor: Boolean(payload.showDoctor),
           showCareers: Boolean(payload.showCareers),
           showServices: Boolean(payload.showServices),
+          showConsult: payload.showConsult === undefined ? current.showConsult : Boolean(payload.showConsult),
           services:
             payload.services === undefined
               ? current.services ?? undefined
@@ -190,12 +197,16 @@ export class ContentService {
         servicesTitle: site.servicesTitle,
         servicesIntro: site.servicesIntro,
         servicesButton: site.servicesButton,
+        consultTitle: site.consultTitle,
+        consultIntro: site.consultIntro,
+        consultButton: site.consultButton,
         footer: site.footer,
         showShop: site.showShop,
         showAbout: site.showAbout,
         showDoctor: site.showDoctor,
         showCareers: site.showCareers,
         showServices: site.showServices,
+        showConsult: site.showConsult,
         services: resolveServices(site.services, copy)
           .filter((service) => admin || !service.hidden)
           .map((service) => ({
@@ -261,6 +272,9 @@ export class ContentService {
       'servicesTitle',
       'servicesIntro',
       'servicesButton',
+      'consultTitle',
+      'consultIntro',
+      'consultButton',
       'footer',
     ];
     for (const key of required) {
@@ -269,7 +283,7 @@ export class ContentService {
           payload[key],
           key === 'about'
             ? 2500
-            : key === 'intro' || key === 'doctorIntro' || key === 'careersIntro' || key === 'servicesIntro'
+            : key === 'intro' || key === 'doctorIntro' || key === 'careersIntro' || key === 'servicesIntro' || key === 'consultIntro'
               ? 600
               : 1200,
         )

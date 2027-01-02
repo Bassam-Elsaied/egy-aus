@@ -59,7 +59,12 @@ export class MediaService {
       const site = await tx.siteContent.findUnique({ where: { id: 1 } });
       const products = await tx.product.findMany({ select: { img: true, video: true } });
       const blocks = await tx.contentBlock.findMany({ select: { image: true, video: true } });
-      if (contentMediaIds(site ?? {}, products, blocks).includes(id)) {
+      const [categories, experts] = await Promise.all([
+        tx.consultCategory.findMany({ select: { image: true } }),
+        tx.consultExpert.findMany({ select: { image: true } }),
+      ]);
+      const consultUsed = [...categories, ...experts].some((item) => item.image === `/api/v1/media/${id}`);
+      if (contentMediaIds(site ?? {}, products, blocks).includes(id) || consultUsed) {
         throw new ConflictException('الملف مستخدم في الموقع أو في منتج. غيّره واحفظ التعديلات قبل الحذف.');
       }
       await tx.mediaAsset.delete({ where: { id } });

@@ -41,6 +41,13 @@ enum ApplicationStatus {
   HIRED
 }
 
+enum ConsultStatus {
+  NEW
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
 model User {
   id           String    @id @default(cuid())
   username     String    @unique
@@ -92,12 +99,16 @@ model SiteContent {
   servicesTitle      String   @default("خدمات تغذية النبات من الخلط للتوريد")
   servicesIntro      String   @default("خلط وتعبئة الأسمدة ومخصبات التربة والمبيدات الزراعية، مع توريد المركبات وتشخيص النبات.")
   servicesButton     String   @default("تعرّف على الخدمات")
+  consultTitle       String   @default("خبير التغذية على بُعد خطوتين")
+  consultIntro       String   @default("اختار المشكلة، وبعدين طريقة الرد. السعر ووقت التواصل ظاهرين قبل ما تبعت الطلب.")
+  consultButton      String   @default("احجز استشارة")
   footer             String
   showShop           Boolean
   showAbout          Boolean
   showDoctor         Boolean
   showCareers        Boolean  @default(true)
   showServices       Boolean  @default(true)
+  showConsult        Boolean  @default(true)
   services           Json?
   tool               String   @default("")
   seoTitle           String   @default("")
@@ -223,4 +234,76 @@ model JobApplication {
   @@index([createdAt])
   @@index([status])
   @@index([jobId])
+}
+
+model ConsultCategory {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  image     String   @default("")
+  hidden    Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([hidden, sortOrder])
+}
+
+model ConsultPackage {
+  id            String   @id @default(cuid())
+  title         String
+  body          String
+  duration      String   @default("")
+  price         Decimal  @db.Decimal(12, 2)
+  requiresPhoto Boolean  @default(false)
+  hidden        Boolean  @default(false)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([hidden, sortOrder])
+}
+
+model ConsultExpert {
+  id        String   @id @default(cuid())
+  name      String
+  title     String
+  specialty String
+  years     Int      @default(0)
+  image     String   @default("")
+  available Boolean  @default(true)
+  hidden    Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([hidden, sortOrder])
+}
+
+model ConsultRequest {
+  id              String        @id @default(cuid())
+  number          String        @unique
+  status          ConsultStatus @default(NEW)
+  customerName    String
+  phone           String
+  location        String
+  crop            String        @default("")
+  notes           String        @default("")
+  categoryId      String        @default("")
+  categoryTitle   String
+  packageId       String        @default("")
+  packageTitle    String
+  packagePrice    Decimal       @db.Decimal(12, 2)
+  expertId        String        @default("")
+  expertName      String        @default("")
+  photoFilename   String        @default("")
+  photoOriginalName String      @default("")
+  photoMimeType   String        @default("")
+  photoSize       Int           @default(0)
+  idempotencyKey  String        @unique
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
 }

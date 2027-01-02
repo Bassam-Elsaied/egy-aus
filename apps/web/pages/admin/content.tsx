@@ -9,6 +9,7 @@ import {
   Briefcase,
   Handshake,
   Leaf,
+  MessageCircle,
   MonitorPlay,
   PanelBottom,
   PanelTop,
@@ -55,6 +56,9 @@ type TextKey =
   | 'servicesTitle'
   | 'servicesIntro'
   | 'servicesButton'
+  | 'consultTitle'
+  | 'consultIntro'
+  | 'consultButton'
   | 'aboutTitle'
   | 'about'
   | 'footer'
@@ -69,7 +73,7 @@ type Section = {
   description: string;
   fields: TextField[];
   image?: keyof typeof pageImages;
-  visibility?: 'showShop' | 'showDoctor' | 'showAbout' | 'showCareers' | 'showServices';
+  visibility?: 'showShop' | 'showDoctor' | 'showAbout' | 'showCareers' | 'showServices' | 'showConsult';
 };
 
 const sections: Section[] = [
@@ -103,6 +107,7 @@ const sections: Section[] = [
       ['copy.navHome', 'رابط الرئيسية'],
       ['copy.navShop', 'رابط المتجر'],
       ['copy.navServices', 'رابط الخدمات'],
+      ['copy.navConsult', 'رابط الاستشارة'],
       ['copy.navDoctor', 'رابط التشخيص'],
       ['copy.navCareers', 'رابط الوظائف'],
       ['copy.navAbout', 'رابط الشركة'],
@@ -193,6 +198,29 @@ const sections: Section[] = [
     ],
   },
   {
+    value: 'consult',
+    label: 'الاستشارة',
+    icon: MessageCircle,
+    visibility: 'showConsult',
+    description: 'عنوان صفحة الاستشارة ونصوص الحجز. المجالات والباقات والخبراء والطلبات من صفحة الاستشارة.',
+    fields: [
+      ['consultTitle', 'عنوان الصفحة'],
+      ['consultIntro', 'وصف الصفحة', 'long'],
+      ['consultButton', 'نص زر الاستشارة'],
+      ['copy.consultEyebrow', 'السطر فوق العنوان'],
+      ['copy.consultProblemTitle', 'عنوان اختيار المشكلة'],
+      ['copy.consultMethodTitle', 'عنوان الباقات'],
+      ['copy.consultContinue', 'زر إكمال الحجز'],
+      ['copy.consultExpertsTitle', 'عنوان الخبراء'],
+      ['copy.consultPackagesTitle', 'عنوان الأسعار'],
+      ['copy.consultFormTitle', 'عنوان نموذج الحجز'],
+      ['copy.consultSubmit', 'زر إرسال الطلب'],
+      ['copy.consultSubmitted', 'رسالة نجاح الطلب'],
+      ['copy.consultTrustTitle', 'عنوان التوصية'],
+      ['copy.consultTrustBody', 'نص التوصية', 'long'],
+    ],
+  },
+  {
     value: 'about',
     label: 'عن الشركة',
     icon: Sprout,
@@ -270,7 +298,7 @@ const sections: Section[] = [
 ];
 
 const cards = ['shopTile', 'doctorTile', 'aboutTile'] as const;
-const limits: Partial<Record<TextKey, number>> = { about: 2500, intro: 600, doctorIntro: 600, careersIntro: 600, servicesIntro: 600 };
+const limits: Partial<Record<TextKey, number>> = { about: 2500, intro: 600, doctorIntro: 600, careersIntro: 600, servicesIntro: 600, consultIntro: 600 };
 
 function fieldValue(draft: SiteContent, key: TextField[0]): string {
   if (!key.startsWith('copy.')) return draft[key as TextKey];
@@ -354,7 +382,13 @@ function SectionEditor({ section, draft, onChange }: EditorProps & { section: Se
         {visibility && (
           <Switch
             label="إظهار القسم"
-            checked={visibility === 'showServices' ? draft.showServices !== false : draft[visibility]}
+            checked={
+              visibility === 'showServices'
+                ? draft.showServices !== false
+                : visibility === 'showConsult'
+                  ? draft.showConsult !== false
+                  : draft[visibility]
+            }
             onCheckedChange={(checked) => onChange({ ...draft, [visibility]: checked })}
           />
         )}
@@ -405,6 +439,11 @@ function SectionEditor({ section, draft, onChange }: EditorProps & { section: Se
             {value === 'services' && (
               <a href="/admin/services" className={styles.link}>
                 تعديل وإضافة الخدمات <ArrowUpLeft size={17} />
+              </a>
+            )}
+            {value === 'consult' && (
+              <a href="/admin/consult" className={styles.link}>
+                إدارة المجالات والباقات والخبراء والطلبات <ArrowUpLeft size={17} />
               </a>
             )}
           </div>
@@ -474,6 +513,12 @@ export default function AdminContent({ user }: { user: { role: string } }) {
             'خلط وتعبئة الأسمدة ومخصبات التربة والمبيدات الزراعية، مع توريد المركبات وتشخيص النبات.',
           servicesButton: payload.content.servicesButton || 'تعرّف على الخدمات',
           showServices: payload.content.showServices !== false,
+          consultTitle: payload.content.consultTitle || 'خبير التغذية على بُعد خطوتين',
+          consultIntro:
+            payload.content.consultIntro ||
+            'اختار المشكلة، وبعدين طريقة الرد. السعر ووقت التواصل ظاهرين قبل ما تبعت الطلب.',
+          consultButton: payload.content.consultButton || 'احجز استشارة',
+          showConsult: payload.content.showConsult !== false,
         };
         setData({ ...payload, content });
         setDraft(content);

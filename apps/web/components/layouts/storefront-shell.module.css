@@ -163,39 +163,50 @@
 .explore:hover { background: var(--sunrise); }
 @keyframes enter { from { opacity: 0; transform: translateY(2rem); } }
 
-.footer { padding-top: clamp(4rem, 5.55vw, 7rem); }
+.footer { padding-top: clamp(1.1rem, 1.8vw, 1.6rem); }
+.footer .brand { font-size: clamp(.92rem, 1.1vw, 1.05rem); }
+.footer .logo { width: 1.7rem; height: 1.7rem; }
 .panorama {
   margin-inline: var(--gutter);
-  aspect-ratio: 4.05;
+  aspect-ratio: 9.2;
+  max-height: 7.25rem;
   background: #091b20;
 }
 
 .panorama img { width: 100%; height: 100%; object-fit: cover; opacity: .72; }
 .columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 2rem;
-  padding: clamp(4rem, 5.55vw, 7rem) var(--gutter);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: clamp(1rem, 1.8vw, 1.4rem) var(--gutter);
 }
 
-.columns nav { font-size: clamp(1.6rem, 2.6vw, 3.25rem); font-weight: 600; gap: .5rem; }
+.columns nav {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: .92rem;
+  font-weight: 600;
+  gap: .35rem 1rem;
+}
 .columns address {
-  font: 500 clamp(1rem, 1.4vw, 1.5rem)/1.4 var(--font-latin);
-  gap: .75rem;
+  font: 500 .9rem/1.4 var(--font-latin);
+  gap: .25rem;
   overflow-wrap: anywhere;
 }
 
 .credits {
-  gap: 2.5rem;
+  gap: 1.35rem;
   padding-inline-end: var(--gutter);
   border-top: 1px solid var(--rule);
   color: rgb(255 255 255 / 74%);
-  font-size: .9rem;
+  font-size: .8rem;
 }
 
-.credits span { padding: 1.7rem var(--gutter); border-inline-end: 1px solid var(--rule); }
-.credits a { gap: .5rem; min-height: 44px; }
+.credits span { padding: .85rem var(--gutter); border-inline-end: 1px solid var(--rule); }
+.credits a { gap: .4rem; min-height: 40px; }
 .credits a:last-child { margin-inline-start: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -216,20 +227,22 @@
   .actions .toggle { display: grid; width: 4rem; height: 100%; border-inline-start: 1px solid var(--rule); }
   .cart { padding-inline: .8rem; }
   .bar .brand::after, .actions::before, .links { display: none; }
-  .columns { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer .logo { width: 1.7rem; height: 1.7rem; }
+  .columns { grid-template-columns: 1fr; gap: .9rem; }
+  .columns nav { justify-content: flex-start; }
   .columns address { align-items: flex-end; }
-  .credits { gap: 1rem; padding-inline: var(--gutter); flex-wrap: wrap; }
+  .credits { gap: .75rem; padding-inline: var(--gutter); flex-wrap: wrap; }
   .credits span { padding-inline: 0; border: none; }
 }
 
 @media (max-width: 600px) {
   .panorama { display: none; }
   .columns { padding-top: 0; }
-  .columns nav { font-size: 2rem; }
-  .credits { justify-content: center; padding: 0; gap: 0 1.5rem; }
-  .credits span { padding: 1rem; text-align: center; width: 100%; border-bottom: 1px solid var(--rule); }
+  .columns nav { font-size: .95rem; gap: .3rem .85rem; }
+  .credits { justify-content: center; padding: 0; gap: 0 1.15rem; }
+  .credits span { padding: .7rem; text-align: center; width: 100%; border-bottom: 1px solid var(--rule); }
   .credits a:last-child { margin-inline-start: 0; }
-  .credits a { min-height: 56px; }
+  .credits a { min-height: 44px; }
 }
 
 @media (max-width: 359px) {

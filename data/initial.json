@@ -22,12 +22,16 @@
   "servicesTitle": "خدمات تغذية النبات من الخلط للتوريد",
   "servicesIntro": "خلط وتعبئة الأسمدة ومخصبات التربة والمبيدات الزراعية، مع توريد المركبات وتشخيص النبات.",
   "servicesButton": "تعرّف على الخدمات",
+  "consultTitle": "خبير التغذية على بُعد خطوتين",
+  "consultIntro": "اختار المشكلة، وبعدين طريقة الرد. السعر ووقت التواصل ظاهرين قبل ما تبعت الطلب.",
+  "consultButton": "احجز استشارة",
   "footer": "المصرية الأسترالية للأسمدة والمخصبات",
   "showShop": true,
   "showAbout": true,
   "showDoctor": true,
   "showCareers": true,
   "showServices": true,
+  "showConsult": true,
   "blocks": [],
   "products": [
     {

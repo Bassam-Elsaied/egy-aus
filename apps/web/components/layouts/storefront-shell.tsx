@@ -25,6 +25,7 @@ function sectionLinks(content: SiteContent) {
   return [
     { id: 'shop', href: '/#shop', label: content.copy.navShop, show: content.showShop },
     { id: 'services', href: '/services', label: content.copy.navServices || sectionCopy(content).navServices, show: content.showServices !== false },
+    { id: 'consult', href: '/consult', label: content.copy.navConsult || 'الاستشارة', show: content.showConsult !== false },
     { id: 'careers', href: '/careers', label: content.copy.navCareers, show: content.showCareers },
     { id: 'plant-doctor', href: '/#plant-doctor', label: content.copy.navDoctor, show: content.showDoctor },
     { id: 'about', href: '/#about', label: content.copy.navAbout, show: content.showAbout },

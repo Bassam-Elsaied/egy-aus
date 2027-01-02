@@ -1,0 +1,121 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  background: #071c25a1;
+  backdrop-filter: blur(4px);
+}
+
+.editor {
+  --pad: clamp(1rem, 2.3vw, 1.4rem);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  width: min(38rem, 100% - 1.5rem);
+  max-height: min(94dvh, 100dvh - 1.5rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--surface);
+  box-shadow: 0 24px 80px #00151f40;
+  color: var(--color-forest);
+}
+
+.editor header,
+.editor footer,
+.close {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.editor header,
+.editor footer {
+  flex-shrink: 0;
+  padding: 1rem var(--pad);
+}
+
+.editor header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.close {
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 2rem;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.close:enabled:hover {
+  color: var(--canvas);
+  background: var(--color-forest);
+}
+
+.editor form {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--pad);
+}
+
+.fields {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fields :is(input, textarea) {
+  min-width: 0;
+  border-radius: 0.8rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.toggles {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-ivory);
+}
+
+.editor footer {
+  justify-content: flex-start;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 640px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor header,
+  .editor footer {
+    padding-block: 0.75rem;
+  }
+
+  .editor footer button {
+    flex: 1;
+  }
+}

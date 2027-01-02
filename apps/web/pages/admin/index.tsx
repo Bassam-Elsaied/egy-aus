@@ -12,6 +12,15 @@ import styles from '@/styles/dashboard.module.css';
 type Overview = {
   products?: { published: number; hidden: number; total: number };
   careers?: { jobs: number; newApplications: number };
+  consult?: { experts: number; packages: number };
+  consultRequests?: {
+    NEW: number;
+    CONFIRMED: number;
+    COMPLETED: number;
+    CANCELLED: number;
+    total: number;
+    recent: Array<{ id: string; number: string; status: string; customerName: string; packageTitle: string; packagePrice: number }>;
+  };
   orders?: {
     NEW: number;
     CONFIRMED: number;
@@ -67,6 +76,9 @@ export default function AdminHome({ user }: { user: { role: string } }) {
           {data.products && <Stat label="إجمالي المنتجات" value={data.products.total} href="/admin/products" />}
           {data.careers && <Stat label="وظائف منشورة" value={data.careers.jobs} href="/admin/jobs" />}
           {data.careers && <Stat label="تقديمات جديدة" value={data.careers.newApplications} href="/admin/jobs?tab=applications" />}
+          {data.consult && <Stat label="خبراء الاستشارة" value={data.consult.experts} href="/admin/consult?tab=experts" />}
+          {data.consultRequests && <Stat label="طلبات استشارة جديدة" value={data.consultRequests.NEW} href="/admin/consult?tab=requests" />}
+          {data.consultRequests && <Stat label="كل طلبات الاستشارة" value={data.consultRequests.total} href="/admin/consult?tab=requests" />}
           {data.products && !data.orders && (
             <>
               <Stat label="منتجات ظاهرة" value={data.products.published} href="/admin/products" />
@@ -78,6 +90,7 @@ export default function AdminHome({ user }: { user: { role: string } }) {
       {data && (
         <div className={styles.reports}>
           {data.orders && <RecentOrders orders={data.orders} />}
+          {data.consultRequests && <RecentConsults requests={data.consultRequests} />}
           <div>
             {data.orders && (
               <Distribution
@@ -118,6 +131,9 @@ export default function AdminHome({ user }: { user: { role: string } }) {
               <Link href="/admin/jobs">
                 الوظائف والتقديمات <ArrowUpLeft size={18} />
               </Link>
+              <Link href="/admin/consult">
+                الاستشارة والخبراء <ArrowUpLeft size={18} />
+              </Link>
             </section>
           )}
         </div>
@@ -152,6 +168,34 @@ function Distribution({ title, values }: { title: string; values: [string, numbe
           <strong>{count.toLocaleString('ar-EG')}</strong>
         </div>
       ))}
+    </section>
+  );
+}
+
+function RecentConsults({ requests }: { requests: NonNullable<Overview['consultRequests']> }) {
+  return (
+    <section>
+      <h2>
+        أحدث طلبات الاستشارة{' '}
+        <Link href="/admin/consult?tab=requests">
+          كل الطلبات <ArrowUpLeft size={16} />
+        </Link>
+      </h2>
+      {!requests.recent.length && <p className={styles.empty}>لسه مفيش طلبات استشارة. أول طلب هيوصل هيظهر هنا.</p>}
+      <ul>
+        {requests.recent.map((item) => (
+          <li key={item.id}>
+            <div>
+              {item.customerName}
+              <small>
+                {item.number} · {item.packageTitle}
+              </small>
+            </div>
+            <span>{statusLabel[item.status] || item.status}</span>
+            <strong>{money(item.packagePrice)}</strong>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
